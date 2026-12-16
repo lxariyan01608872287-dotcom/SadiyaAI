@@ -68,7 +68,7 @@ enum class VoiceSessionState(val label: String) {
 data class RajiyaUiState(
     val connectionStatus: AiConnectionStatus = AiConnectionStatus.API_KEY_REQUIRED,
     val voiceState: VoiceSessionState = VoiceSessionState.STANDBY,
-    val statusDetail: String = "Configure Gemini API key in Settings to activate SAGOR",
+    val statusDetail: String = "Configure Gemini API key in Settings to activate SADIYA",
     val savedApiKey: String = "",
     val backupApiKey1: String = "",
     val backupApiKey2: String = "",
@@ -222,7 +222,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
                 statusDetail = if (key.isNotBlank()) {
                     "Gemini API key configured ($model)"
                 } else {
-                    "Configure Gemini API key in Settings to activate SAGOR"
+                    "Configure Gemini API key in Settings to activate SADIYA"
                 }
             )
         }
@@ -379,7 +379,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
                     _uiState.update {
                         it.copy(
                             voiceState = VoiceSessionState.SPEAKING,
-                            statusDetail = "SAGOR is speaking..."
+                            statusDetail = "SADIYA is speaking..."
                         )
                     }
                 }
@@ -509,7 +509,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
                 statusDetail = if (it.savedApiKey.isNotBlank()) {
                     "Connected • Model: ${it.selectedModel}"
                 } else {
-                    "Configure Gemini API key in Settings to activate SAGOR"
+                    "Configure Gemini API key in Settings to activate SADIYA"
                 }
             )
         }
@@ -653,7 +653,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
             ) != android.content.pm.PackageManager.PERMISSION_GRANTED
         ) {
             _uiState.update {
-                it.copy(voiceError = "Hands-free 'Hey Sagor' চালু করতে Microphone পারমিশন দিন।")
+                it.copy(voiceError = "Hands-free 'Hey Sadiya' চালু করতে Microphone পারমিশন দিন।")
             }
             return
         }
@@ -1157,7 +1157,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
                 it.copy(
                     savedApiKey = "",
                     connectionStatus = AiConnectionStatus.API_KEY_REQUIRED,
-                    statusDetail = "Configure Gemini API key in Settings to activate SAGOR",
+                    statusDetail = "Configure Gemini API key in Settings to activate SADIYA",
                     settingsFeedback = "",
                     settingsError = "API key cleared. Please enter a valid Gemini API key."
                 )
@@ -1271,7 +1271,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
         _uiState.update {
             it.copy(
                 selectedVoiceName = voiceName,
-                settingsFeedback = "SAGOR voice set to $voiceName",
+                settingsFeedback = "SADIYA voice set to $voiceName",
                 settingsError = ""
             )
         }
@@ -1546,7 +1546,7 @@ class RajiyaViewModel(application: Application) : AndroidViewModel(application) 
         val existing = _uiState.value.builtApps.firstOrNull { it.filePath == path }
         val item = existing ?: BuiltAppItem(
             id = "chat_${System.currentTimeMillis()}",
-            title = title.ifBlank { "SAGOR App" },
+            title = title.ifBlank { "SADIYA App" },
             category = "Web Platform",
             filePath = path,
             createdAt = nowTime()

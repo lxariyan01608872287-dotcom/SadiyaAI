@@ -33,7 +33,7 @@ sealed class ChatApiResult {
 object GeminiChatService {
 
     private const val BASE_PERSONALITY =
-        "You are SAGOR, an intelligent personal Jarvis-style AI assistant. You communicate naturally, " +
+        "You are SADIYA, an intelligent personal Jarvis-style AI assistant. You communicate naturally, " +
         "understand Bangla, English, and Banglish, and respond in the user's preferred language. " +
         "You HAVE full Android device-control tools provided in your function declarations (lock_phone, open_lock_settings, " +
         "go_home, go_back, open_recent_apps, next_video, previous_video, pause_or_play_video, scroll_screen, open_app, run_termux_command, " +
@@ -790,7 +790,7 @@ object GeminiChatService {
                 ?.optJSONObject("content")?.optJSONArray("parts")?.optJSONObject(0)
                 ?.optString("text", "").orEmpty()
             val obj = JSONObject(txt)
-            val title = obj.optString("title", "SAGOR App").ifBlank { "SAGOR App" }
+            val title = obj.optString("title", "SADIYA App").ifBlank { "SADIYA App" }
             val cat = obj.optString("category", "Web Platform").ifBlank { "Web Platform" }
             val html = obj.optString("html_code", "")
             if (html.isBlank()) Result.failure(Exception("Empty HTML generated"))
