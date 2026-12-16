@@ -166,7 +166,7 @@ fun VoiceScreen(
                     }
                     Column {
                         Text(
-                            text = "SAGOR LIVE VOICE",
+                            text = "SADIYA LIVE VOICE",
                             style = MaterialTheme.typography.titleMedium,
                             color = ArcCyan
                         )
@@ -286,7 +286,7 @@ fun VoiceScreen(
                         .clickable { onToggleWakeWord() }
                 ) {
                     Text(
-                        text = if (uiState.isWakeWordEnabled) "🎙 Hey Sagor ON" else "🎙 Hey Sagor OFF",
+                        text = if (uiState.isWakeWordEnabled) "🎙 Hey Sadiya ON" else "🎙 Hey Sadiya OFF",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (uiState.isWakeWordEnabled) ArcCyan else InkSecondary,
@@ -400,9 +400,9 @@ fun VoiceScreen(
                             )
                             Text(
                                 text = if (permissionDeniedOnce) {
-                                    "Microphone access was denied. Grant RECORD_AUDIO permission to talk live with SAGOR, or use Text Chat."
+                                    "Microphone access was denied. Grant RECORD_AUDIO permission to talk live with SADIYA, or use Text Chat."
                                 } else {
-                                    "SAGOR needs microphone access to listen continuously during a live voice session."
+                                    "SADIYA needs microphone access to listen continuously during a live voice session."
                                 },
                                 color = InkSecondary,
                                 fontSize = 12.sp
@@ -493,7 +493,7 @@ fun VoiceScreen(
                             }
                             if (uiState.voiceOutputTranscript.isNotBlank()) {
                                 Text(
-                                    text = "SAGOR: ${uiState.voiceOutputTranscript}",
+                                    text = "SADIYA: ${uiState.voiceOutputTranscript}",
                                     color = InkPrimary,
                                     fontSize = 13.sp
                                 )
@@ -503,7 +503,7 @@ fun VoiceScreen(
                 } else if (uiState.voiceError.isBlank() && hasAudioPermission && uiState.savedApiKey.isNotBlank()) {
                     Text(
                         text = if (isSessionActive) {
-                            "Speak naturally in Bangla, English, or Banglish. You can interrupt SAGOR anytime."
+                            "Speak naturally in Bangla, English, or Banglish. You can interrupt SADIYA anytime."
                         } else {
                             "Tap the microphone orb below to start a real-time two-way voice conversation."
                         },

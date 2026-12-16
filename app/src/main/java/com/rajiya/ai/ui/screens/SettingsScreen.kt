@@ -234,7 +234,7 @@ fun SettingsScreen(
             title = { Text("Clear Chat History?", color = InkPrimary, fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    "All saved local chat messages with SAGOR will be permanently removed.",
+                    "All saved local chat messages with SADIYA will be permanently removed.",
                     color = InkSecondary,
                     fontSize = 13.sp
                 )
@@ -1310,7 +1310,7 @@ fun SettingsScreen(
                             )
                         }
                         Text(
-                            text = "Show a draggable SAGOR floating bubble over any app. Tap once to open Live Voice, drag anywhere on screen, or long-press to close.",
+                            text = "Show a draggable SADIYA floating bubble over any app. Tap once to open Live Voice, drag anywhere on screen, or long-press to close.",
                             fontSize = 12.sp,
                             color = InkSecondary
                         )
@@ -1390,7 +1390,7 @@ fun SettingsScreen(
                             )
                         }
                         Text(
-                            text = "Say 'Hey Sagor' or 'হেই সাগর' anytime without touching your phone to launch Live Voice automatically.",
+                            text = "Say 'Hey Sadiya' or 'হেই সাদিয়া' anytime without touching your phone to launch Live Voice automatically.",
                             fontSize = 12.sp,
                             color = InkSecondary
                         )
@@ -1412,7 +1412,7 @@ fun SettingsScreen(
                             )
                         ) {
                             Text(
-                                text = if (uiState.isWakeWordEnabled) "🎙 Hey Sagor Active (Tap to Turn Off)" else "🎙 Enable 'Hey Sagor' Wake Word",
+                                text = if (uiState.isWakeWordEnabled) "🎙 Hey Sadiya Active (Tap to Turn Off)" else "🎙 Enable 'Hey Sadiya' Wake Word",
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -1443,7 +1443,7 @@ fun SettingsScreen(
                             )
                         }
                         Text(
-                            text = "Enable 'Sadiya AI Navigation' in Accessibility Settings so SAGOR can reliably exit any app to your phone home screen or go back on voice/chat command.",
+                            text = "Enable 'Sadiya AI Navigation' in Accessibility Settings so SADIYA can reliably exit any app to your phone home screen or go back on voice/chat command.",
                             fontSize = 12.sp,
                             color = InkSecondary
                         )
@@ -1600,7 +1600,7 @@ fun SettingsScreen(
                         modifier = Modifier.padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text("SAGOR VOICE CHARACTER", style = MaterialTheme.typography.labelSmall, color = ArcCyan)
+                        Text("SADIYA VOICE CHARACTER", style = MaterialTheme.typography.labelSmall, color = ArcCyan)
                         SecureSettingsRepository.VOICE_CHARACTER_OPTIONS.forEach { (voiceId, label) ->
                             val selected = uiState.selectedVoiceName == voiceId
                             Surface(

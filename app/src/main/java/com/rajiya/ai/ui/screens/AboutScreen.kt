@@ -89,7 +89,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "SAGOR is a personal Jarvis-style AI assistant built for natural text and real-time voice conversations in Bangla, English, and Banglish.",
+                        text = "SADIYA is a personal Jarvis-style AI assistant built for natural text and real-time voice conversations in Bangla, English, and Banglish.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkPrimary,
                         textAlign = TextAlign.Center,
@@ -114,7 +114,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         )
                         FeatureLine("Real-time two-way Live Voice via Gemini Live WebSocket")
                         FeatureLine("Multi-turn Text Chat with local history & voice-to-text")
-                        FeatureLine("Dynamic model discovery & customizable SAGOR voice")
+                        FeatureLine("Dynamic model discovery & customizable SADIYA voice")
                         FeatureLine("On-device EncryptedSharedPreferences API key storage")
                     }
                 }

@@ -92,7 +92,7 @@ fun MemoryScreen(
                         color = ArcCyan
                     )
                     Text(
-                        text = "SAGOR remembers these across chats & live voice",
+                        text = "SADIYA remembers these across chats & live voice",
                         fontSize = 11.sp,
                         color = InkSecondary
                     )
@@ -180,7 +180,7 @@ fun MemoryScreen(
 
                         if (uiState.personalMemories.isEmpty()) {
                             Text(
-                                text = "No memories saved yet. You can also tell SAGOR in chat/voice: \"আমার নাম ... মনে রেখো\".",
+                                text = "No memories saved yet. You can also tell SADIYA in chat/voice: \"আমার নাম ... মনে রেখো\".",
                                 fontSize = 12.sp,
                                 color = InkSecondary
                             )

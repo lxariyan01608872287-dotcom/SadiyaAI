@@ -283,7 +283,7 @@ fun ToolsHubScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "⚡ SAGOR TOOLS HUB",
+                        text = "⚡ SADIYA TOOLS HUB",
                         color = ArcCyan,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -637,7 +637,7 @@ fun ToolsHubScreen(
         }
 
         NativeToolDialog.INVOICE_PDF -> {
-            var shop by remember { mutableStateOf("SAGOR ENTERPRISE") }
+            var shop by remember { mutableStateOf("SADIYA ENTERPRISE") }
             var customer by remember { mutableStateOf("") }
             var itemsText by remember { mutableStateOf("পণ্য ১ - ২ পিস - ১০০০৳") }
             var total by remember { mutableStateOf("1000") }

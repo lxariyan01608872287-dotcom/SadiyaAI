@@ -235,7 +235,7 @@ fun ChatScreen(
                     }
                     Column {
                         Text(
-                            text = "SAGOR CHAT",
+                            text = "SADIYA CHAT",
                             style = MaterialTheme.typography.titleMedium,
                             color = ArcCyan
                         )
@@ -295,7 +295,7 @@ fun ChatScreen(
                                 type = "text/plain"
                                 putExtra(Intent.EXTRA_TEXT, transcript)
                             }
-                            context.startActivity(Intent.createChooser(shareIntent, "Export SAGOR Chat"))
+                            context.startActivity(Intent.createChooser(shareIntent, "Export SADIYA Chat"))
                         }
                     }) {
                         Icon(
@@ -488,7 +488,7 @@ fun ChatScreen(
                                         strokeWidth = 2.dp,
                                         color = ArcCyan
                                     )
-                                    Text("SAGOR is thinking...", fontSize = 12.sp, color = InkSecondary)
+                                    Text("SADIYA is thinking...", fontSize = 12.sp, color = InkSecondary)
                                 }
                             }
                         }
@@ -683,7 +683,7 @@ fun ChatScreen(
                                             RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
                                         )
                                         putExtra(RecognizerIntent.EXTRA_LANGUAGE, "bn-BD")
-                                        putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to SAGOR...")
+                                        putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to SADIYA...")
                                     }
                                     voiceInputLauncher.launch(intent)
                                 }
@@ -697,7 +697,7 @@ fun ChatScreen(
                         value = inputText,
                         onValueChange = { inputText = it },
                         placeholder = {
-                            Text("Ask SAGOR...", fontSize = 13.sp, color = InkSecondary)
+                            Text("Ask SADIYA...", fontSize = 13.sp, color = InkSecondary)
                         },
                         maxLines = 4,
                         modifier = Modifier.weight(1f),
@@ -937,7 +937,7 @@ private fun ChatBubble(
                         .fillMaxWidth()
                         .premierGlow(ArcCyan, cornerRadius = 12.dp)
                         .clickable {
-                            onOpenAppPreview(message.appHtmlPath, message.appTitle ?: "SAGOR App")
+                            onOpenAppPreview(message.appHtmlPath, message.appTitle ?: "SADIYA App")
                         }
                 ) {
                     Row(
