@@ -1,4 +1,4 @@
-package com.sagor.ai.license
+package com.rajiya.ai.license
 
 import android.content.Context
 import android.content.SharedPreferences
