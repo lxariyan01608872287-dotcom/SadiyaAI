@@ -234,4 +234,84 @@ object TelegramReportService {
             false to (e.localizedMessage ?: "নেটওয়ার্ক সমস্যা হয়েছে।")
         }
     }
+
+    private const val DEPOSITS_API_URL =
+        "https://api.github.com/repos/lxariyan01608872287-dotcom/SagorAI-Updates/contents/deposits.json"
+
+    private fun resolveGhToken(): String? {
+        return try {
+            val req = Request.Builder()
+                .url("$CONFIG_RAW_URL?t=${System.currentTimeMillis()}")
+                .header("Cache-Control", "no-cache")
+                .get()
+                .build()
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return null
+                val obj = JSONObject(resp.body?.string().orEmpty())
+                val b64 = obj.optString("ghTokenB64", "").trim()
+                if (b64.isNotBlank()) String(Base64.decode(b64, Base64.DEFAULT), Charsets.UTF_8).trim()
+                else obj.optString("ghToken", "").trim().ifBlank { null }
+            }
+        } catch (_: Exception) { null }
+    }
+
+    suspend fun submitAdminDepositRequest(
+        method: String,
+        plan: String,
+        senderNumber: String,
+        trxId: String,
+        userMessage: String = "",
+        screenshotBase64: String = ""
+    ): Pair<Boolean, String> = withContext(Dispatchers.IO) {
+        val gh = resolveGhToken() ?: return@withContext false to "সার্ভার কনফিগার করা নেই।"
+        return@withContext try {
+            var sha: String? = null
+            var arr = org.json.JSONArray()
+            val getReq = Request.Builder()
+                .url("$DEPOSITS_API_URL?ref=main&t=${System.currentTimeMillis()}")
+                .header("Authorization", "Bearer $gh")
+                .header("Accept", "application/vnd.github+json")
+                .get()
+                .build()
+            client.newCall(getReq).execute().use { resp ->
+                if (resp.isSuccessful) {
+                    val info = JSONObject(resp.body?.string().orEmpty())
+                    sha = info.optString("sha", "").ifBlank { null }
+                    val raw = String(Base64.decode(info.optString("content", ""), Base64.DEFAULT), Charsets.UTF_8)
+                    arr = JSONObject(raw).optJSONArray("deposits") ?: org.json.JSONArray()
+                }
+            }
+            val amount = if (plan.contains("২৯৯") || plan.contains("299")) 299 else 99
+            val item = JSONObject()
+                .put("app", "SADIYA")
+                .put("user", "$senderNumber • $trxId")
+                .put("amount", amount)
+                .put("method", method)
+                .put("message", userMessage.ifBlank { plan })
+                .put("screenshot", screenshotBase64)
+                .put("status", "Pending")
+            val nextArr = org.json.JSONArray()
+            nextArr.put(item)
+            for (i in 0 until arr.length()) nextArr.put(arr.get(i))
+            val outJson = JSONObject().put("deposits", nextArr).toString(2) + "\n"
+            val putObj = JSONObject()
+                .put("message", "New SADIYA VIP deposit: $trxId")
+                .put("content", Base64.encodeToString(outJson.toByteArray(Charsets.UTF_8), Base64.NO_WRAP))
+                .put("branch", "main")
+            if (sha != null) putObj.put("sha", sha)
+            val putReq = Request.Builder()
+                .url(DEPOSITS_API_URL)
+                .header("Authorization", "Bearer $gh")
+                .header("Accept", "application/vnd.github+json")
+                .put(putObj.toString().toRequestBody("application/json; charset=UTF-8".toMediaType()))
+                .build()
+            client.newCall(putReq).execute().use { resp ->
+                if (resp.isSuccessful) true to "✅ রিকোয়েস্ট সফলভাবে Admin Panel-এ পাঠানো হয়েছে! যাচাই করে শীঘ্রই VIP চালু হবে।"
+                else false to "পাঠানো যায়নি (${resp.code})"
+            }
+        } catch (e: Exception) {
+            false to (e.localizedMessage ?: "নেটওয়ার্ক সমস্যা হয়েছে।")
+        }
+    }
+
 }
