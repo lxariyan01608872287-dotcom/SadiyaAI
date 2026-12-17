@@ -577,19 +577,28 @@ fun ToolsHubScreen(
                         onClick = {
                             sending = true
                             scope.launch {
-                                val (_, msg) = TelegramReportService.sendVipPaymentRequest(
-                                    localToken = uiState.telegramBotToken,
-                                    localChatId = uiState.telegramChatId,
-                                    method = method,
-                                    plan = plan,
-                                    senderNumber = sender.trim(),
-                                    trxId = trxId.trim()
-                                )
-                                sending = false
-                                resultMsg = msg
+                                val lm = LicenseManager(context)
+                                                val autoRes = TelegramReportService.verifySmsAndAutoUnlock(
+                                                    botToken = uiState.telegramBotToken,
+                                                    chatId = uiState.telegramChatId,
+                                                    appLabel = "SADIYA AI",
+                                                    deviceId = lm.getDeviceId(),
+                                                    planLabel = plan,
+                                                    paymentMethod = method,
+                                                    senderNumber = sender.trim(),
+                                                    rawTransactionId = trxId.trim()
+                                                )
+                                                if (autoRes.success) {
+                                                    val cleanTrx = trxId.trim().uppercase()
+                                                    val planTag = if (autoRes.planDays >= 9999) "LIFE" else "30D"
+                                                    val expMs = if (autoRes.planDays >= 9999) 0L else System.currentTimeMillis() + (30L * 86_400_000L)
+                                                    lm.saveLicense("AUTO-TRX-$cleanTrx-$planTag", expMs)
+                                                }
+                                                sending = false
+                                                resultMsg = autoRes.message
                             }
                         }
-                    ) { Text(if (sending) "পাঠানো হচ্ছে..." else "রিকোয়েস্ট পাঠান") }
+                    ) { Text(if (sending) "পাঠানো হচ্ছে..." else "ভেরিফাই ও VIP আনলক") }
                 },
                 dismissButton = {
                     TextButton(onClick = { activeDialog = NativeToolDialog.NONE }) { Text("বন্ধ করুন", color = InkSecondary) }

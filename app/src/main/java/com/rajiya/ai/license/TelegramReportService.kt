@@ -79,6 +79,19 @@ object TelegramReportService {
         sendTelegramMessage(token, chat, text)
     }
 
+
+    suspend fun sendVipPaymentRequest(
+        localToken: String,
+        localChatId: String,
+        method: String,
+        plan: String,
+        senderNumber: String,
+        trxId: String
+    ): Pair<Boolean, String> {
+        val res = sendPaymentRequest(localToken, localChatId, "APP", "AUTO", plan, method, senderNumber, trxId)
+        return if (res.isSuccess) Pair(true, "রিকোয়েস্ট পাঠানো হয়েছে") else Pair(false, "ত্রুটি হয়েছে")
+    }
+
     suspend fun sendLicenseTransferNotice(
         botToken: String,
         chatId: String,
