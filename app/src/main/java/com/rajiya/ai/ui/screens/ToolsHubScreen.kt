@@ -577,7 +577,9 @@ fun ToolsHubScreen(
                         onClick = {
                             sending = true
                             scope.launch {
-                                val (_, msg) = TelegramReportService.submitAdminDepositRequest(
+                                val (_, msg) = TelegramReportService.sendVipPaymentRequest(
+                                    localToken = uiState.telegramBotToken,
+                                    localChatId = uiState.telegramChatId,
                                     method = method,
                                     plan = plan,
                                     senderNumber = sender.trim(),
