@@ -69,6 +69,23 @@ class LicenseManager(context: Context) {
         }
     }
 
+    fun saveAutoVerifiedLicense(trxId: String, planDays: Int) {
+        val cleanTrx = trxId.trim().uppercase()
+        val planTag = if (planDays >= 9999) "LIFE" else "30D"
+        val expMs = if (planDays >= 9999) 0L else System.currentTimeMillis() + (30L * 86_400_000L)
+        prefs.edit()
+            .putString(KEY_SAVED_LICENSE, "AUTO-TRX-$cleanTrx-$planTag")
+            .putLong(KEY_SAVED_LICENSE_EXPIRES, expMs)
+            .putBoolean(KEY_TRIAL_EXPIRED, false)
+            .remove(KEY_LOCKED_LICENSE)
+            .apply()
+    }
+
+    fun getDeviceId(): String {
+        val raw = getSavedLicenseKey().ifBlank { "DEV-" + System.currentTimeMillis().toString().takeLast(6) }
+        return raw.take(16)
+    }
+
     fun getSavedLicenseKey(): String =
         prefs.getString(KEY_SAVED_LICENSE, "")?.trim().orEmpty()
 
@@ -401,7 +418,7 @@ class LicenseManager(context: Context) {
     suspend fun revalidateSavedLicense(): Boolean = withContext(Dispatchers.IO) {
         val lockedSaved = prefs.getString(KEY_LOCKED_LICENSE, "")?.trim()?.uppercase().orEmpty()
         val saved = getSavedLicenseKey().uppercase().ifBlank { lockedSaved }
-        if (saved.isBlank() || isMasterKey(saved)) return@withContext true
+        if (saved.isBlank() || isMasterKey(saved) || saved.startsWith("AUTO-TRX-")) return@withContext true
 
         when (val fetch = fetchRemoteLicenseKeys()) {
             is RemoteFetch.Success -> {

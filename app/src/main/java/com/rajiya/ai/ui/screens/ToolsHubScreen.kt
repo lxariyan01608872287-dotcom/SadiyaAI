@@ -589,10 +589,7 @@ fun ToolsHubScreen(
                                                     rawTransactionId = trxId.trim()
                                                 )
                                                 if (autoRes.success) {
-                                                    val cleanTrx = trxId.trim().uppercase()
-                                                    val planTag = if (autoRes.planDays >= 9999) "LIFE" else "30D"
-                                                    val expMs = if (autoRes.planDays >= 9999) 0L else System.currentTimeMillis() + (30L * 86_400_000L)
-                                                    lm.saveLicense("AUTO-TRX-$cleanTrx-$planTag", expMs)
+                                                    lm.saveAutoVerifiedLicense(trxId, autoRes.planDays)
                                                 }
                                                 sending = false
                                                 resultMsg = autoRes.message
