@@ -23,7 +23,7 @@ data class AppUpdateInfo(
 
 object AppUpdateChecker {
     private const val VERSION_CHECK_URL =
-        "https://raw.githubusercontent.com/lxariyan01608872287-dotcom/SagorAI-Updates/main/version.json"
+        "https://raw.githubusercontent.com/lxariyan01608872287-dotcom/SadiyaAI/main/version.json"
     private const val DEFAULT_APK_URL =
         "https://github.com/lxariyan01608872287-dotcom/SagorAI-Updates/releases/latest/download/SagorAI.apk"
 
